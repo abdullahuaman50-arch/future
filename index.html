@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bright Future College</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #08345d;
+      --accent: #f6b93b;
+      --text: #243b53;
+      --muted: #64748b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --shadow: 0 15px 35px rgba(15, 76, 129, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--light);
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 52, 93, 0.95);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      padding: 16px 0;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--white);
+      color: var(--primary-dark);
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(8, 52, 93, 0.86) 0%, rgba(8, 52, 93, 0.58) 100%),
+        url("images/hero.jpg") center/cover no-repeat;
+      color: var(--white);
+      padding: 80px 0;
+    }
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      margin: 0 0 12px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.65);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.95);
+      color: var(--text);
+      padding: 24px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .hero-card ul {
+      padding-left: 18px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title span {
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin: 8px 0 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-content p {
+      color: var(--muted);
+    }
+
+    .about-card {
+      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card img {
+      height: 100%;
+      min-height: 320px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: rgba(15, 76, 129, 0.12);
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .card img {
+      height: 180px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .stats-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stat {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: var(--white);
+      padding: 24px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-grid img {
+      height: 240px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .teachers-grid,
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .profile-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .profile-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      border: 4px solid rgba(15, 76, 129, 0.12);
+    }
+
+    .testimonial {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .testimonial p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-author img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card,
+    .form-card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+    }
+
+    .contact-item i {
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .form-card form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-card input,
+    .form-card textarea {
+      width: 100%;
+      border: 1px solid #dce8f3;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--text);
+    }
+
+    .form-card textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: rgba(255,255,255,0.85);
+      padding: 24px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero .container,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .courses-grid,
+      .teachers-grid,
+      .testimonials-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 60px 0;
+      }
+
+      .courses-grid,
+      .teachers-grid,
+      .testimonials-grid,
+      .gallery-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main navigation -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#home" class="brand">Bright Future College</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#teachers">Teachers</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero section with a background image -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div>
+        <span class="section-title" style="display:block; text-align:left; margin-bottom: 14px; color: #f8c96d; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.82rem;">Learning that inspires</span>
+        <h1>Build your future with a campus that nurtures ambition.</h1>
+        <p>From academic excellence to vibrant student life, Bright Future College offers a supportive environment where every learner can thrive.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#admissions">Apply Now</a>
+          <a class="btn btn-secondary" href="#about">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Why students choose us</h3>
+        <ul>
+          <li>Modern classrooms and digital labs</li>
+          <li>Experienced educators with personal mentoring</li>
+          <li>Strong career-focused learning pathways</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About section -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-content">
+        <div class="section-title" style="text-align:left; margin-bottom: 18px;">
+          <span>About us</span>
+          <h2>Excellence in education, shaped for the future.</h2>
+        </div>
+        <p>Bright Future College is known for combining strong academic standards with creative exploration. Our students grow through hands-on projects, leadership opportunities, and a culture of curiosity.</p>
+        <p>We believe education should be inspiring, practical, and inclusive, giving every student the confidence to succeed in a changing world.</p>
+        <a class="btn btn-primary" href="#contact">Schedule a Visit</a>
+      </div>
+      <div class="about-card">
+        <img src="images/about.jpg" alt="Campus building and students" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80';" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses section -->
+  <section id="courses">
+    <div class="container">
+      <div class="section-title">
+        <span>Our courses</span>
+        <h2>Programs designed for growth and opportunity</h2>
+      </div>
+      <div class="courses-grid">
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+          <img src="images/campus.jpg" alt="Academic classroom environment" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80';" loading="lazy" />
+          <h3>Academic Excellence</h3>
+          <p>Structured learning pathways in science, arts, and digital studies that build confidence and knowledge.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-flask"></i></div>
+          <img src="images/gallery1.jpg" alt="Science lab activities" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80';" loading="lazy" />
+          <h3>STEM Discovery</h3>
+          <p>Hands-on experiments, coding sessions, and innovation challenges for curious minds.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <img src="images/gallery2.jpg" alt="Students learning together" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80';" loading="lazy" />
+          <h3>Career Readiness</h3>
+          <p>Leadership, communication, and career coaching that prepare students for university and industry.</p>
+        </article>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <h3>98%</h3>
+          <p>Student satisfaction</p>
+        </div>
+        <div class="stat">
+          <h3>25+</h3>
+          <p>Academic clubs</p>
+        </div>
+        <div class="stat">
+          <h3>15</h3>
+          <p>Modern labs</p>
+        </div>
+        <div class="stat">
+          <h3>24/7</h3>
+          <p>Support services</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admissions highlight -->
+  <section id="admissions" style="padding-top: 0;">
+    <div class="container">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+        <div>
+          <span style="color:var(--primary); font-weight:700; letter-spacing:0.16em; text-transform:uppercase; font-size:0.82rem;">Admissions</span>
+          <h3 style="margin: 8px 0 0;">Applications are now open for the next academic year.</h3>
+        </div>
+        <a class="btn btn-primary" href="#contact">Join the Campus</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <span>Gallery</span>
+        <h2>Campus life in moments</h2>
+      </div>
+      <div class="gallery-grid">
+        <img src="images/gallery1.jpg" alt="Campus classroom scene" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80';" loading="lazy" />
+        <img src="images/gallery2.jpg" alt="Students in a study group" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80';" loading="lazy" />
+        <img src="images/campus.jpg" alt="Campus outdoor environment" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80';" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Teachers section -->
+  <section id="teachers">
+    <div class="container">
+      <div class="section-title">
+        <span>Teachers</span>
+        <h2>Meet the mentors behind every success</h2>
+      </div>
+      <div class="teachers-grid">
+        <div class="profile-card">
+          <img src="images/student1.jpg" alt="Teacher portrait" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80';" loading="lazy" />
+          <h3>Ms. Amina Khan</h3>
+          <p>Head of Academic Programs</p>
+        </div>
+        <div class="profile-card">
+          <img src="images/student2.jpg" alt="Teacher portrait" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80';" loading="lazy" />
+          <h3>Mr. Daniel Brooks</h3>
+          <p>STEM and Innovation Lead</p>
+        </div>
+        <div class="profile-card">
+          <img src="images/about.jpg" alt="Teacher portrait" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80';" loading="lazy" />
+          <h3>Ms. Sofia Patel</h3>
+          <p>Student Wellbeing Mentor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <span>Testimonials</span>
+        <h2>What our students say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <article class="testimonial">
+          <p>“The supportive teachers and modern facilities helped me discover my passion for technology and leadership.”</p>
+          <div class="testimonial-author">
+            <img src="images/student1.jpg" alt="Student portrait" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80';" loading="lazy" />
+            <div>
+              <strong>Hassan R.</strong><br />
+              <span>Computer Science Student</span>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial">
+          <p>“I felt challenged, supported, and prepared for university from the first day I joined.”</p>
+          <div class="testimonial-author">
+            <img src="images/student2.jpg" alt="Student portrait" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80';" loading="lazy" />
+            <div>
+              <strong>Noor S.</strong><br />
+              <span>Business Studies Student</span>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial">
+          <p>“The campus community is welcoming and the teaching style makes complex subjects feel exciting.”</p>
+          <div class="testimonial-author">
+            <img src="images/campus.jpg" alt="Student portrait" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80';" loading="lazy" />
+            <div>
+              <strong>Yusuf M.</strong><br />
+              <span>Engineering Student</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact section -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <div class="section-title" style="text-align:left; margin-bottom:18px;">
+          <span>Contact us</span>
+          <h2>Let’s shape your future together.</h2>
+        </div>
+        <p>Visit our campus or reach out to discuss admissions, programs, and student life.</p>
+        <div class="contact-list">
+          <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>12 Education Avenue, North Campus</span></div>
+          <div class="contact-item"><i class="fa-solid fa-phone"></i><span>+1 (555) 010-2030</span></div>
+          <div class="contact-item"><i class="fa-solid fa-envelope"></i><span>admissions@brightfuturecollege.edu</span></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form>
+          <input type="text" placeholder="Your name" />
+          <input type="email" placeholder="Your email" />
+          <textarea placeholder="Tell us about your goals"></textarea>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Bright Future College. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
